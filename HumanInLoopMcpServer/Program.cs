@@ -35,6 +35,32 @@ var app = builder.Build();
 app.UseCors();
 app.UseWebSockets();
 
+// Middleware to validate API keys for MCP paths only
+app.Use(async (context, next) =>
+{
+    const string ApiKeyHeaderName = "X-API-KEY";
+    var validApiKey = Environment.GetEnvironmentVariable("VALID_API_KEY");
+
+    if (string.IsNullOrEmpty(validApiKey))
+    {
+        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        await context.Response.WriteAsync("Server Error: API Key is not configured.");
+        return;
+    }
+
+    if (context.Request.Path.StartsWithSegments("/mcp"))
+    {
+        if (!context.Request.Headers.TryGetValue(ApiKeyHeaderName, out var extractedApiKey) || extractedApiKey != validApiKey)
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            await context.Response.WriteAsync("Unauthorized: Invalid API Key");
+            return;
+        }
+    }
+
+    await next();
+});
+
 // Start the MCP server
 var mcpServer = app.Services.GetRequiredService<McpServer>();
 var humanService = app.Services.GetRequiredService<HumanResponseService>();
