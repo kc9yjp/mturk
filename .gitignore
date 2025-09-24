@@ -1,0 +1,48 @@
+# .gitignore for .NET projects
+
+# Build Folders
+bin/
+obj/
+
+# User-specific Files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+*.sln.iml
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+
+# Packages
+*.nupkg
+*.snupkg
+
+# Publish Output
+wwwroot/
+
+# Resharper
+_ReSharper*/
+*.DotSettings.user
+
+# Coverage Results
+coverage/
+*.coverage
+*.coveragexml
+
+# Others
+*.vspscc
+*.vssscc
+
+# Secrets
+secrets.json

@@ -1,0 +1,17 @@
+{
+    {
+        "servers": {
+            "human-in-loop": {
+                "command": "dotnet",
+                "args": [
+                    "run",
+                    "--project",
+                    "./HumanInLoopMcpServer/HumanInLoopMcpServer.csproj"
+                ],
+                "env": {
+                    "ASPNETCORE_URLS": "http://localhost:5000"
+                }
+            }
+        }
+    }
+}
